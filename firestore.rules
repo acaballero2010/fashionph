@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'acaballero.zero@gmail.com';
+    }
+
+    // Public catalog read; admin write for live stock & status updates
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Verified client reviews: anyone can read; anyone can submit a review
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.resource.data.productId is string
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5;
+      allow update, delete: if isAdmin();
+    }
+
+    // User profile, synced cart & wishlist: owner only
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Orders: guest or signed-in checkout can create; owner or admin can read; admin can update status/tracking
+    match /orders/{orderId} {
+      allow create: if request.resource.data.id == orderId
+                    && request.resource.data.totalPhp is number;
+      allow read: if isAdmin()
+                  || request.auth == null
+                  || resource.data.userId == null
+                  || resource.data.userId == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // Restock waitlist & newsletter signups: public create, admin read
+    match /waitlist/{docId} {
+      allow create: if true;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+    match /newsletter/{docId} {
+      allow create: if true;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}

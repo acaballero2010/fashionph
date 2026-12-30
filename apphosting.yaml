@@ -1,0 +1,46 @@
+# Firebase App Hosting configuration for ATELIER NŌR (Next.js 16)
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+
+env:
+  - variable: NEXT_PUBLIC_FIREBASE_API_KEY
+    value: AIzaSyC3IK9XHErb5ibDQigac6DVJcBGITont7Y
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    value: atelier-nor-ph-2026.firebaseapp.com
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: atelier-nor-ph-2026
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    value: atelier-nor-ph-2026.firebasestorage.app
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    value: "397964811085"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: NEXT_PUBLIC_FIREBASE_APP_ID
+    value: 1:397964811085:web:ee845f591f59e135807504
+    availability:
+      - BUILD
+      - RUNTIME
+  # Optional production secrets (configure in Firebase Secret Manager before enabling live charges/emails):
+  # - variable: PAYMONGO_SECRET_KEY
+  #   secret: PAYMONGO_SECRET_KEY
+  # - variable: PAYMONGO_WEBHOOK_SECRET
+  #   secret: PAYMONGO_WEBHOOK_SECRET
+  # - variable: RESEND_API_KEY
+  #   secret: RESEND_API_KEY
